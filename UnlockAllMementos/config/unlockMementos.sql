@@ -1,12 +1,16 @@
 -- Unlock All Mementos mod
--- Removes unlock requirements so all mementos and both memento slots
--- are available from the start of game setup.
+-- NOTE: An earlier SQL approach (DELETE FROM Rewards WHERE
+-- Type='UNLOCKABLEREWARD_TYPE_MEMENTO') turned every memento grey —
+-- the `Rewards` table is the catalog of awardable items, not a gate.
+-- Removing rows tells the game those mementos do not exist as
+-- rewards at all, so they cannot be selected.
+--
+-- Unlock state is determined elsewhere (DNA blob / Online
+-- Metaprogression earned-rewards list). The mod now relies solely
+-- on the JS runtime patch in scripts/unlock-all-mementos.js to
+-- mark every memento as DISPLAY_UNLOCKED.
+--
+-- This file is kept as a no-op so the UpdateDatabase action still
+-- has something to load.
 
--- Remove unlock requirements for all individual mementos
--- This makes every memento selectable regardless of progression
-DELETE FROM UnlockableRewards WHERE Type = 'UNLOCKABLEREWARD_TYPE_MEMENTO';
-
--- Remove unlock requirements for memento slots
--- This ensures BOTH slots are available (vanilla locks them behind
--- Foundation Path levels 2 and 5)
-DELETE FROM UnlockableRewards WHERE Type = 'UNLOCKABLEREWARD_TYPE_SLOT';
+SELECT 1;
